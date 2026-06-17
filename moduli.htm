@@ -7,9 +7,9 @@
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <style>
         .sezione-container {
-            margin-left: 1.1rem;
+            margin-left: 1.3rem;
             border-left: 1px dashed #cbd5e1;
-            padding-left: 0.8rem;
+            padding-left: 1rem;
         }
         summary {
             list-style: none;
@@ -25,45 +25,94 @@
         }
     </style>
 </head>
-<body class="bg-gray-100 text-gray-800 h-screen flex flex-col">
+<body class="bg-gray-100 text-gray-800 h-screen flex flex-col text-base">
 
-    <header class="bg-slate-900 text-white p-4 shadow shadow-slate-950 flex justify-between items-center shrink-0">
-        <h1 class="text-base font-bold tracking-wide font-mono">Fascicolo Informatico - XSD Inspector Gerarchico</h1>
+    <!-- Header -->
+    <header class="bg-slate-900 text-white p-5 shadow shadow-slate-950 flex justify-between items-center shrink-0">
+        <h1 class="text-xl font-bold tracking-wide font-mono">Fascicolo Informatico - XSD Inspector Gerarchico</h1>
     </header>
 
+    <!-- Main Content -->
     <div class="flex flex-1 overflow-hidden">
         
+        <!-- Sidebar -->
         <aside class="w-1/3 bg-white border-r border-gray-200 flex flex-col">
-            <div class="p-3 border-b border-gray-200 bg-gray-50">
+            <div class="p-4 border-b border-gray-200 bg-gray-50">
                 <input type="text" id="search-modulo" placeholder="Cerca modulo..." 
-                       class="w-full px-3 py-1.5 border border-gray-300 rounded text-sm focus:outline-none focus:border-blue-500">
+                       class="w-full px-4 py-2 border border-gray-300 rounded text-base focus:outline-none focus:border-blue-500">
             </div>
             <div id="lista-moduli" class="flex-1 overflow-y-auto divide-y divide-gray-100">
-                <div class="p-4 text-center text-gray-400 text-sm">Caricamento...</div>
+                <div class="p-5 text-center text-gray-400 text-base">Caricamento...</div>
             </div>
         </aside>
 
+        <!-- Area Dettaglio -->
         <main class="w-2/3 flex flex-col overflow-hidden bg-white">
-            <div id="stato-vuoto" class="flex-1 flex items-center justify-center text-gray-400 text-sm">
+            <div id="stato-vuoto" class="flex-1 flex items-center justify-center text-gray-400 text-base">
                 Seleziona un modulo per visualizzare l'albero dei tracciati.
             </div>
 
             <div id="contenuto-modulo" class="hidden flex-1 flex flex-col overflow-hidden">
-                <div class="p-4 border-b border-gray-200 bg-slate-50 shrink-0">
+                <div class="p-5 border-b border-gray-200 bg-slate-50 shrink-0">
                     <div class="flex justify-between items-start">
                         <div>
-                            <h2 id="det-titolo" class="text-base font-bold text-slate-900 font-mono"></h2>
-                            <div class="flex gap-2 mt-1">
-                                <span id="det-settore" class="text-[10px] bg-slate-200 text-slate-700 px-2 py-0.5 rounded"></span>
-                                <span id="det-azione" class="text-[10px] bg-blue-100 text-blue-700 px-2 py-0.5 rounded"></span>
+                            <h2 id="det-titolo" class="text-lg font-bold text-slate-900 font-mono"></h2>
+                            <div class="flex gap-2 mt-1.5">
+                                <span id="det-settore" class="text-xs bg-slate-200 text-slate-700 px-2.5 py-0.5 rounded"></span>
+                                <span id="det-azione" class="text-xs bg-blue-100 text-blue-700 px-2.5 py-0.5 rounded"></span>
                             </div>
                         </div>
-                        <div id="contatore-globale-ril5" class="text-right font-mono text-xs font-bold bg-red-50 text-red-700 border border-red-200 p-2 rounded shadow-sm"></div>
+                        <!-- Contatore globale moduli a rilevanza 5 -->
+                        <div id="contatore-globale-ril5" class="text-right font-mono text-base font-bold bg-red-50 text-red-700 border border-red-200 p-2.5 rounded shadow-sm"></div>
                     </div>
                 </div>
                 
-                <div id="albero-tag" class="flex-1 overflow-y-auto p-4 bg-white space-y-1">
+                <!-- Contenitore unico scrollabile per Albero e Tabella -->
+                <div class="flex-1 overflow-y-auto p-5 bg-white space-y-6">
+                    
+                    <!-- Albero dei Tag -->
+                    <div id="albero-tag" class="space-y-2">
+                        <!-- Iniettato via JS -->
                     </div>
+
+                    <!-- Separatore visivo -->
+                    <hr class="border-gray-200 my-4" />
+
+                    <!-- Tabella Matrice Categoria / Rilevanza -->
+                    <div class="bg-slate-50 p-4 border border-gray-200 rounded-lg shadow-inner">
+                        <h3 class="text-base font-bold text-slate-800 font-mono mb-3 uppercase tracking-wider flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                            Matrice di Sintesi: Categoria / Rilevanza
+                        </h3>
+                        <div class="overflow-x-auto rounded border border-gray-200 shadow-sm">
+                            <table class="w-full text-left border-collapse bg-white">
+                                <thead>
+                                    <!-- Caratteri testata aumentati a text-base -->
+                                    <tr class="font-mono text-base text-center">
+                                        <th class="p-3 text-left bg-slate-800 text-white border border-slate-700 min-w-[220px]">Categoria</th>
+                                        <th class="p-3 border border-red-300 w-28 bg-red-100 text-red-950 font-bold">Ril. 5</th>
+                                        <th class="p-3 border border-orange-300 w-28 bg-orange-100 text-orange-950 font-bold">Ril. 4</th>
+                                        <th class="p-3 border border-amber-300 w-28 bg-amber-100 text-amber-950 font-bold">Ril. 3</th>
+                                        <th class="p-3 border border-yellow-300 w-28 bg-yellow-100 text-yellow-950 font-bold">Ril. 2</th>
+                                        <th class="p-3 border border-slate-200 w-28 bg-white text-slate-700 font-bold">Ril. 1 / N.D.</th>
+                                        <th class="p-3 border border-slate-700 w-28 bg-slate-900 text-white font-bold">Totale</th>
+                                    </tr>
+                                </thead>
+                                <!-- Caratteri righe aumentati a text-base -->
+                                <tbody id="corpo-tabella-matrice" class="text-base">
+                                    <!-- Iniettato via JS -->
+                                </tbody>
+                                <!-- Caratteri totali aumentati a text-base -->
+                                <tfoot id="piede-tabella-matrice" class="text-base font-bold font-mono text-center">
+                                    <!-- Righe totali di colonna iniettate via JS -->
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
             </div>
         </main>
     </div>
@@ -71,26 +120,67 @@
     <script>
         let moduliData = [];
         let alberoData = {};
-        let totaleRil5Modulo = 0; // Memorizza il totale globale del modulo corrente
+        let totaleRil5Modulo = 0; 
+        
+        let mappaColoriCategorie = {};
+        
+        const palettePastelloCategorie = [
+            "bg-teal-50 text-teal-800 border-teal-200",
+            "bg-purple-50 text-purple-800 border-purple-200",
+            "bg-sky-50 text-sky-800 border-sky-200",
+            "bg-pink-50 text-pink-800 border-pink-200",
+            "bg-indigo-50 text-indigo-800 border-indigo-200",
+            "bg-rose-50 text-rose-800 border-rose-200",
+            "bg-cyan-50 text-cyan-800 border-cyan-200",
+            "bg-fuchsia-50 text-fuchsia-800 border-fuchsia-200",
+            "bg-violet-50 text-violet-800 border-violet-200",
+            "bg-emerald-50 text-emerald-800 border-emerald-200"
+        ];
 
         async function init() {
             try {
                 moduliData = await (await fetch('elenco_moduli.json')).json();
                 alberoData = await (await fetch('albero_moduli.json')).json();
+                
+                mappaTutteLeCategorie();
+                
                 renderListaModuli(moduliData);
                 setupFiltro();
             } catch (err) {
                 console.error(err);
-                document.getElementById('lista-moduli').innerHTML = `<div class="p-4 text-red-500 text-xs">Errore caricamento dati.</div>`;
+                document.getElementById('lista-moduli').innerHTML = `<div class="p-5 text-red-500 text-base">Errore caricamento dati.</div>`;
             }
+        }
+
+        function mappaTutteLeCategorie() {
+            let categorieTrovate = new Set();
+            
+            function scansionaNodo(nodo) {
+                if (nodo.categoria && nodo.categoria.trim() !== '') {
+                    categorieTrovate.add(nodo.categoria.trim());
+                }
+                if (nodo.figli && nodo.figli.length > 0) {
+                    nodo.figli.forEach(scansionaNodo);
+                }
+            }
+            
+            Object.values(alberoData).forEach(modulo => {
+                if (modulo.figli) modulo.figli.forEach(scansionaNodo);
+            });
+            
+            let index = 0;
+            categorieTrovate.forEach(cat => {
+                mappaColoriCategorie[cat] = palettePastelloCategorie[index % palettePastelloCategorie.length];
+                index++;
+            });
         }
 
         function renderListaModuli(lista) {
             const container = document.getElementById('lista-moduli');
             container.innerHTML = lista.map(mod => `
-                <button onclick="selezionaModulo('${mod.id}', this)" class="w-full text-left p-3 hover:bg-slate-50 transition-colors btn-modulo block">
-                    <div class="font-mono font-bold text-gray-800 text-xs truncate">${mod.id}</div>
-                    <div class="text-[10px] text-gray-400 mt-0.5 flex justify-between">
+                <button onclick="selezionaModulo('${mod.id}', this)" class="w-full text-left p-4 hover:bg-slate-50 transition-colors btn-modulo block">
+                    <div class="font-mono font-bold text-gray-800 text-base truncate">${mod.id}</div>
+                    <div class="text-xs text-gray-400 mt-1 flex justify-between">
                         <span class="truncate max-w-[70%]">${mod.settore}</span>
                         <span class="text-blue-500 font-medium">${mod.azione}</span>
                     </div>
@@ -105,7 +195,6 @@
             });
         }
 
-        // Funzione helper ricorsiva per contare quanti nodi hanno rilevanza 5 in un ramo
         function contaCampiRil5(nodo) {
             let conteggio = 0;
             const haFigli = nodo.figli && nodo.figli.length > 0;
@@ -123,6 +212,99 @@
             return conteggio;
         }
 
+        function calcolaMatriceStatistiche(datiStruttura) {
+            let matrice = {};
+
+            Object.keys(mappaColoriCategorie).forEach(cat => {
+                matrice[cat] = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0, totale: 0 };
+            });
+            matrice["Non Specificata"] = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0, totale: 0 };
+
+            function analizzaNodo(nodo) {
+                const haFigli = nodo.figli && nodo.figli.length > 0;
+                if (!haFigli) {
+                    let cat = (nodo.categoria && nodo.categoria.trim() !== '') ? nodo.categoria.trim() : "Non Specificata";
+                    let rilStr = String(nodo.rilevanza || '').trim().toLowerCase();
+                    
+                    let chiaveRil = 1;
+                    if (rilStr === '5' || rilStr === 'alta' || rilStr === 'critica') chiaveRil = 5;
+                    else if (rilStr === '4') chiaveRil = 4;
+                    else if (rilStr === '3' || rilStr === 'media') chiaveRil = 3;
+                    else if (rilStr === '2') chiaveRil = 2;
+
+                    if (!matrice[cat]) {
+                        matrice[cat] = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0, totale: 0 };
+                    }
+                    matrice[cat][chiaveRil]++;
+                    matrice[cat].totale++;
+                } else {
+                    nodo.figli.forEach(analizzaNodo);
+                }
+            }
+
+            if (datiStruttura?.figli) {
+                datiStruttura.figli.forEach(analizzaNodo);
+            }
+
+            return matrice;
+        }
+
+        function generaTabellaMatriceDOM(matrice) {
+            const tbody = document.getElementById('corpo-tabella-matrice');
+            const tfoot = document.getElementById('piede-tabella-matrice');
+            tbody.innerHTML = '';
+            tfoot.innerHTML = '';
+
+            const categorieAttive = Object.keys(matrice).filter(cat => matrice[cat].totale > 0);
+
+            if (categorieAttive.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="p-4 text-center text-gray-400 italic bg-slate-50 text-base">Nessun dato di classificatione disponibile.</td></tr>`;
+                return;
+            }
+
+            let colTot5 = 0, colTot4 = 0, colTot3 = 0, colTot2 = 0, colTot1 = 0, colTotGlobale = 0;
+
+            categorieAttive.forEach(cat => {
+                const dati = matrice[cat];
+                const classeColoreCat = mappaColoriCategorie[cat] || "bg-slate-100 text-slate-700 border-slate-200";
+
+                colTot5 += dati[5];
+                colTot4 += dati[4];
+                colTot3 += dati[3];
+                colTot2 += dati[2];
+                colTot1 += dati[1];
+                colTotGlobale += dati.totale;
+
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-50/80 border-b border-gray-100 transition-colors text-center";
+                tr.innerHTML = `
+                    <td class="p-3 font-medium border-r border-gray-200 text-left">
+                        <span class="px-2 py-0.5 rounded border font-sans font-bold text-xs ${classeColoreCat}">${cat}</span>
+                    </td>
+                    <td class="p-3 border-r border-gray-200 font-mono font-bold ${dati[5] > 0 ? 'text-red-700 bg-red-50/50' : 'text-gray-300'}">${dati[5]}</td>
+                    <td class="p-3 border-r border-gray-200 font-mono font-medium ${dati[4] > 0 ? 'text-orange-700 bg-orange-50/40' : 'text-gray-300'}">${dati[4]}</td>
+                    <td class="p-3 border-r border-gray-200 font-mono ${dati[3] > 0 ? 'text-amber-700 bg-amber-50/40' : 'text-gray-300'}">${dati[3]}</td>
+                    <td class="p-3 border-r border-gray-200 font-mono ${dati[2] > 0 ? 'text-yellow-700 bg-yellow-50/50' : 'text-gray-300'}">${dati[2]}</td>
+                    <td class="p-3 border-r border-gray-200 font-mono ${dati[1] > 0 ? 'text-slate-500' : 'text-gray-300'}">${dati[1]}</td>
+                    <td class="p-3 font-bold font-mono bg-slate-50 border-r border-gray-200 text-slate-900">${dati.totale}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            const trFoot = document.createElement('tr');
+            trFoot.className = "bg-slate-800 text-white border-t-2 border-slate-900";
+            trFoot.innerHTML = `
+                <td class="p-3 text-left uppercase tracking-wider text-xs font-bold border border-slate-700">Totale Modulo</td>
+                <td class="p-3 border border-slate-700 text-center font-bold bg-red-950/60">${colTot5}</td>
+                <td class="p-3 border border-slate-700 text-center font-bold bg-orange-950/40">${colTot4}</td>
+                <td class="p-3 border border-slate-700 text-center font-bold bg-amber-950/40">${colTot3}</td>
+                <td class="p-3 border border-slate-700 text-center font-bold bg-yellow-950/40">${colTot2}</td>
+                <td class="p-3 border border-slate-700 text-center font-bold bg-slate-700">${colTot1}</td>
+                <td class="p-3 border border-slate-700 text-center font-black bg-slate-950 text-amber-400">${colTotGlobale}</td>
+            `;
+            tfoot.appendChild(trFoot);
+        }
+
         function selezionaModulo(idModulo, btn) {
             document.querySelectorAll('.btn-modulo').forEach(el => el.classList.remove('bg-blue-50', 'border-l-4', 'border-blue-600'));
             btn.classList.add('bg-blue-50', 'border-l-4', 'border-blue-600');
@@ -136,7 +318,6 @@
             document.getElementById('det-settore').innerText = info?.settore || 'Generico';
             document.getElementById('det-azione').innerText = info?.azione || 'N/D';
 
-            // 1. Calcola il totale assoluto di campi a rilevanza 5 nel modulo intero
             totaleRil5Modulo = 0;
             if (datiStruttura?.figli && datiStruttura.figli.length > 0) {
                 datiStruttura.figli.forEach(nodoChild => {
@@ -144,7 +325,6 @@
                 });
             }
 
-            // Aggiorna la box contatore in alto a destra
             document.getElementById('contatore-globale-ril5').innerHTML = `Totale Campi Ril. 5: ${totaleRil5Modulo}`;
 
             const containerAlbero = document.getElementById('albero-tag');
@@ -155,54 +335,53 @@
                     containerAlbero.appendChild(creaNodoDOM(nodoChild));
                 });
             } else {
-                containerAlbero.innerHTML = `<p class="text-gray-400 text-xs italic">Nessun tracciato disponibile.</p>`;
+                containerAlbero.innerHTML = `<p class="text-gray-400 text-base italic">Nessun tracciato disponibile.</p>`;
             }
+
+            const matriceStatistiche = calcolaMatriceStatistiche(datiStruttura);
+            generaTabellaMatriceDOM(matriceStatistiche);
         }
 
-        // Generazione DOM Ricorsiva
         function creaNodoDOM(nodo) {
             const wrapper = document.createElement('div');
-            wrapper.className = "my-0.5";
+            wrapper.className = "my-1";
 
             const haFigli = nodo.figli && nodo.figli.length > 0;
 
             if (haFigli) {
-                // È UN NODO CONTENITORE (Sezione - Chiusa di default)
                 const details = document.createElement('details');
                 details.className = "w-full";
 
-                // Calcola quanti campi Ril 5 ci sono in QUESTA sezione specifica
                 const contatoreSezioneRil5 = contaCampiRil5(nodo);
                 
-                // Generazione indicatore a termometro (ProgressBar) basato sul totale del modulo
                 let htmlTermometro = '';
                 if (totaleRil5Modulo > 0 && contatoreSezioneRil5 > 0) {
                     const percentuale = Math.round((contatoreSezioneRil5 / totaleRil5Modulo) * 100);
                     htmlTermometro = `
-                        <div class="flex items-center gap-1.5 ml-auto pr-2 shrink-0" title="${contatoreSezioneRil5} campi critici su ${totaleRil5Modulo} totali (${percentuale}%)">
-                            <span class="text-[9px] text-red-600 font-mono font-bold">Ril5: ${contatoreSezioneRil5}</span>
-                            <div class="w-12 bg-slate-200 h-1.5 rounded-full overflow-hidden border border-slate-300/60 flex">
+                        <div class="flex items-center gap-2 ml-auto pr-2 shrink-0" title="${contatoreSezioneRil5} campi critici su ${totaleRil5Modulo} totali (${percentuale}%)">
+                            <span class="text-xs text-red-600 font-mono font-bold">Ril5: ${contatoreSezioneRil5}</span>
+                            <div class="w-16 bg-slate-200 h-2 rounded-full overflow-hidden border border-slate-300/60 flex">
                                 <div class="bg-red-500 h-full rounded-full" style="width: ${percentuale}%"></div>
                             </div>
-                            <span class="text-[9px] text-slate-500 font-mono min-w-[24px] text-right">${percentuale}%</span>
+                            <span class="text-xs text-slate-500 font-mono min-w-[30px] text-right">${percentuale}%</span>
                         </div>
                     `;
                 }
 
                 const summary = document.createElement('summary');
-                summary.className = "w-full p-1 rounded hover:bg-slate-100 flex items-center cursor-pointer select-none gap-1";
+                summary.className = "w-full p-1.5 rounded hover:bg-slate-100 flex items-center cursor-pointer select-none gap-2";
                 
                 summary.innerHTML = `
-                    <svg class="freccia-icona w-3 h-3 text-slate-500 transition-transform duration-150 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg class="freccia-icona w-4 h-4 text-slate-500 transition-transform duration-150 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7"></path>
                     </svg>
-                    <span class="text-[9px] font-mono font-bold bg-amber-100 text-amber-800 px-1 rounded border border-amber-200 shrink-0">Sezione</span>
-                    <span class="font-mono text-xs font-semibold text-slate-900 truncate">${nodo.nome}</span>
+                    <span class="text-xs font-mono font-bold bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded border border-amber-200 shrink-0">Sezione</span>
+                    <span class="font-mono text-base font-semibold text-slate-900 truncate">${nodo.nome}</span>
                     ${htmlTermometro}
                 `;
 
                 const contenitoreFigli = document.createElement('div');
-                contenitoreFigli.className = "sezione-container space-y-0.5 mt-0.5";
+                contenitoreFigli.className = "sezione-container space-y-1 mt-1";
 
                 nodo.figli.forEach(f => {
                     contenitoreFigli.appendChild(creaNodoDOM(f));
@@ -212,7 +391,6 @@
                 details.appendChild(contenitoreFigli);
                 wrapper.appendChild(details);
             } else {
-                // È UN CAMPO FOGLIA DEFINITIVO (Dettaglio del tag)
                 const divFoglia = document.createElement('div');
                 
                 let classeSfondoPastello = "bg-white border-slate-200"; 
@@ -232,22 +410,32 @@
                     classeSfondoPastello = "bg-white border-slate-200 hover:bg-slate-50";
                 }
 
-                divFoglia.className = `p-2 border rounded text-xs ml-4 my-0.5 flex flex-col gap-1 transition-colors ${classeSfondoPastello}`;
+                divFoglia.className = `p-3 border rounded text-base ml-5 my-1 flex flex-col gap-1.5 transition-colors ${classeSfondoPastello}`;
                 
                 let obbligatorio = nodo.min_occurs === '1' 
-                    ? `<span class="bg-red-600 text-white font-bold px-1 rounded text-[9px] shadow-sm">Obbligatorio</span>`
-                    : `<span class="bg-slate-100 text-slate-500 border border-slate-300/80 px-1 rounded text-[9px]">Opzionale</span>`;
+                    ? `<span class="bg-red-600 text-white font-bold px-1.5 py-0.5 rounded text-xs shadow-sm">Obbligatorio</span>`
+                    : `<span class="bg-slate-100 text-slate-500 border border-slate-300/80 px-1.5 py-0.5 rounded text-xs">Opzionale</span>`;
+
+                let htmlBadgeCategoria = '';
+                if (nodo.categoria && nodo.categoria.trim() !== '') {
+                    const catPulita = nodo.categoria.trim();
+                    const classeColoreCat = mappaColoriCategorie[catPulita] || "bg-slate-100 text-slate-600 border-slate-300";
+                    const titoloTooltip = nodo.sottocategoria ? `Categoria: ${catPulita} > ${nodo.sottocategoria}` : `Categoria: ${catPulita}`;
+                    
+                    htmlBadgeCategoria = `<span class="border px-2 py-0.5 rounded text-xs font-medium tracking-wide ${classeColoreCat}" title="${titoloTooltip}">${catPulita}</span>`;
+                }
 
                 divFoglia.innerHTML = `
                     <div class="flex items-center justify-between gap-4">
-                        <span class="font-mono font-bold text-slate-900 text-[11px]">${nodo.nome}</span>
+                        <span class="font-mono font-bold text-slate-900 text-[13px]">${nodo.nome}</span>
                         <div class="flex gap-1.5 items-center shrink-0">
-                            <span class="bg-white/90 border border-slate-300 px-1 rounded text-[9px] font-bold text-slate-700">Rilevanza: ${badgeRilevanzaText}</span>
+                            ${htmlBadgeCategoria}
+                            <span class="bg-white/90 border border-slate-300 px-1.5 py-0.5 rounded text-xs font-bold text-slate-700">Rilevanza: ${badgeRilevanzaText}</span>
                             ${obbligatorio}
-                            <span class="bg-blue-50/90 text-blue-700 border border-blue-300 px-1 font-mono text-[9px] rounded font-medium">${nodo.tipo_dato || 'string'}</span>
+                            <span class="bg-blue-50/90 text-blue-700 border border-blue-300 px-1.5 py-0.5 font-mono text-xs rounded font-medium">${nodo.tipo_dato || 'string'}</span>
                         </div>
                     </div>
-                    ${nodo.spiegazione ? `<p class="text-slate-700 text-[10px] bg-transparent p-1 border-t border-dashed border-slate-400/30 leading-normal font-sans mt-0.5">${nodo.spiegazione}</p>` : ''}
+                    ${nodo.spiegazione ? `<p class="text-slate-700 text-xs bg-transparent p-1 border-t border-dashed border-slate-400/30 leading-relaxed font-sans mt-1">${nodo.spiegazione}</p>` : ''}
                 `;
                 wrapper.appendChild(divFoglia);
             }
