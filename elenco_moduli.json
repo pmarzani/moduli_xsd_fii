@@ -1,0 +1,382 @@
+[
+    {
+        "id": "mod_acconciatori_estetisti_apertura",
+        "settore": "Acconciatori e estetisti",
+        "azione": "Apertura"
+    },
+    {
+        "id": "mod_acconciatori_estetisti_trasferimento",
+        "settore": "Acconciatori e estetisti",
+        "azione": "Trasferimento sede"
+    },
+    {
+        "id": "mod_agenzia_affari_apertura",
+        "settore": "Agenzia d’affari",
+        "azione": "Apertura"
+    },
+    {
+        "id": "mod_agenzia_affari_cessazione",
+        "settore": "Agenzia d’affari",
+        "azione": "Cessazione"
+    },
+    {
+        "id": "mod_agenzia_affari_trasferimento_sede",
+        "settore": "Agenzia d’affari",
+        "azione": "Trasferimento sede"
+    },
+    {
+        "id": "mod_agenzie_viaggio_definitivo_apertura",
+        "settore": "Agenzie di viaggio",
+        "azione": "Apertura"
+    },
+    {
+        "id": "mod_agenzie_viaggio_definitivo_tras_sede",
+        "settore": "Agenzie di viaggio",
+        "azione": "Trasferimento sede"
+    },
+    {
+        "id": "mod_agenzie_viaggio_definitivo_variazione",
+        "settore": "Agenzie di viaggio",
+        "azione": "Variazione"
+    },
+    {
+        "id": "mod_apparecchi_automatici",
+        "settore": "Installazione apparecchi automatici",
+        "azione": "Altro"
+    },
+    {
+        "id": "mod_attivita_extra_alberghiere_apertura",
+        "settore": "Attività extra-alberghiere",
+        "azione": "Apertura"
+    },
+    {
+        "id": "mod_attivita_extra_alberghiere_variazione",
+        "settore": "Attività extra-alberghiere",
+        "azione": "Variazione"
+    },
+    {
+        "id": "mod_autorimesse",
+        "settore": "Autorimesse",
+        "azione": "Apertura"
+    },
+    {
+        "id": "mod_autoriparatori",
+        "settore": "Autoriparatori",
+        "azione": "Apertura"
+    },
+    {
+        "id": "mod_autoscuole_apertura",
+        "settore": "Autoscuole",
+        "azione": "Apertura"
+    },
+    {
+        "id": "mod_cila",
+        "settore": "Generico",
+        "azione": "Inizio lavori"
+    },
+    {
+        "id": "mod_commercio_ingrosso_ampliamento",
+        "settore": "Commercio ingrosso",
+        "azione": "Ampliamento"
+    },
+    {
+        "id": "mod_commercio_ingrosso_apertura",
+        "settore": "Commercio ingrosso",
+        "azione": "Apertura"
+    },
+    {
+        "id": "mod_commercio_ingrosso_subingresso",
+        "settore": "Commercio ingrosso",
+        "azione": "Subingresso"
+    },
+    {
+        "id": "mod_commercio_ingrosso_trasferimento_sede",
+        "settore": "Commercio ingrosso",
+        "azione": "Trasferimento sede"
+    },
+    {
+        "id": "mod_commercio_ingrosso_variazione",
+        "settore": "Commercio ingrosso",
+        "azione": "Variazione"
+    },
+    {
+        "id": "mod_comunicazione_cessazione",
+        "settore": "Generico",
+        "azione": "Cessazione"
+    },
+    {
+        "id": "mod_comunicazione_fine_lavori",
+        "settore": "Generico",
+        "azione": "Fine lavori"
+    },
+    {
+        "id": "mod_comunicazione_inizio_lavori",
+        "settore": "Generico",
+        "azione": "Inizio lavori"
+    },
+    {
+        "id": "mod_comunicazione_variazioni",
+        "settore": "Generico",
+        "azione": "Variazioni"
+    },
+    {
+        "id": "mod_corrispondenza_apertura",
+        "settore": "Vendita per corrispondenza",
+        "azione": "Apertura"
+    },
+    {
+        "id": "mod_esercizio_vicinato_ampliamento",
+        "settore": "Esercizio vicinato",
+        "azione": "Ampliamento"
+    },
+    {
+        "id": "mod_esercizio_vicinato_apertura",
+        "settore": "Esercizio vicinato",
+        "azione": "Apertura"
+    },
+    {
+        "id": "mod_esercizio_vicinato_trasferimento",
+        "settore": "Esercizio vicinato",
+        "azione": "Trasferimento sede"
+    },
+    {
+        "id": "mod_facchinaggio_apertura",
+        "settore": "Facchinaggio",
+        "azione": "Apertura"
+    },
+    {
+        "id": "mod_imprese_pulizie",
+        "settore": "Imprese di pulizie",
+        "azione": "Apertura"
+    },
+    {
+        "id": "mod_lavanderie_apertura",
+        "settore": "Lavanderie",
+        "azione": "Apertura"
+    },
+    {
+        "id": "mod_locazione_imprenditoriale_apertura",
+        "settore": "Locazione imprenditoriale",
+        "azione": "Apertura"
+    },
+    {
+        "id": "mod_locazione_imprenditoriale_variazione",
+        "settore": "Locazione imprenditoriale",
+        "azione": "Variazione"
+    },
+    {
+        "id": "mod_media_grande_struttura_ampliamento",
+        "settore": "Vendita in media-grande struttura",
+        "azione": "Ampliamento"
+    },
+    {
+        "id": "mod_media_grande_struttura_apertura",
+        "settore": "Vendita in media-grande struttura",
+        "azione": "Apertura"
+    },
+    {
+        "id": "mod_media_grande_struttura_trasferimento_sede",
+        "settore": "Vendita in media-grande struttura",
+        "azione": "Trasferimento sede"
+    },
+    {
+        "id": "mod_notifica_sanitaria",
+        "settore": "Generico",
+        "azione": "Notifica sanitaria"
+    },
+    {
+        "id": "mod_notifica_sanitaria_strutture_militari",
+        "settore": "Generico",
+        "azione": "Notifica sanitaria"
+    },
+    {
+        "id": "mod_panifici_apertura",
+        "settore": "Panifici",
+        "azione": "Apertura"
+    },
+    {
+        "id": "mod_panifici_trasferimento_sede",
+        "settore": "Panifici",
+        "azione": "Trasferimento sede"
+    },
+    {
+        "id": "mod_panifici_trasformazione",
+        "settore": "Panifici",
+        "azione": "Variazione"
+    },
+    {
+        "id": "mod_permesso_di_costruire",
+        "settore": "Generico",
+        "azione": "Permesso costruire"
+    },
+    {
+        "id": "mod_scia",
+        "settore": "Generico",
+        "azione": "Scia"
+    },
+    {
+        "id": "mod_scia_alternativa",
+        "settore": "Generico",
+        "azione": "Scia"
+    },
+    {
+        "id": "mod_scia_strutture_ricettive_apertura",
+        "settore": "Strutture ricettive",
+        "azione": "Apertura"
+    },
+    {
+        "id": "mod_scia_strutture_ricettive_variazione",
+        "settore": "Strutture ricettive",
+        "azione": "Variazione"
+    },
+    {
+        "id": "mod_segnalazione_certificata_agibilita",
+        "settore": "Generico",
+        "azione": "Dichiarazione agibilità"
+    },
+    {
+        "id": "mod_somministrazione_aree_servizio_ampliamento",
+        "settore": "Somministrazione in aree di servizio",
+        "azione": "Ampliamento"
+    },
+    {
+        "id": "mod_somministrazione_aree_servizio_apertura",
+        "settore": "Somministrazione in aree di servizio",
+        "azione": "Apertura"
+    },
+    {
+        "id": "mod_somministrazione_circoli_aderenti_enti_non_commerciali_ampliamento",
+        "settore": "Somministrazioni_varie",
+        "azione": "Ampliamento"
+    },
+    {
+        "id": "mod_somministrazione_circoli_aderenti_enti_non_commerciali_apertura",
+        "settore": "Somministrazioni_varie",
+        "azione": "Apertura"
+    },
+    {
+        "id": "mod_somministrazione_circoli_non_aderenti_enti_non_commerciali_zone_tutelate_ampliamento",
+        "settore": "Somministrazioni_varie",
+        "azione": "Ampliamento"
+    },
+    {
+        "id": "mod_somministrazione_circoli_non_aderenti_enti_non_commerciali_zone_tutelate_apertura",
+        "settore": "Somministrazioni_varie",
+        "azione": "Apertura"
+    },
+    {
+        "id": "mod_somministrazione_circoli_privati_commerciali_zone_non_tutelate_ampliamento",
+        "settore": "Somministrazioni_varie",
+        "azione": "Ampliamento"
+    },
+    {
+        "id": "mod_somministrazione_circoli_privati_commerciali_zone_non_tutelate_apertura",
+        "settore": "Somministrazioni_varie",
+        "azione": "Apertura"
+    },
+    {
+        "id": "mod_somministrazione_circoli_privati_commerciali_zone_tutelate_ampliamento",
+        "settore": "Somministrazioni_varie",
+        "azione": "Ampliamento"
+    },
+    {
+        "id": "mod_somministrazione_circoli_privati_commerciali_zone_tutelate_apertura",
+        "settore": "Somministrazioni_varie",
+        "azione": "Apertura"
+    },
+    {
+        "id": "mod_somministrazione_scuole_ospedali_ampliamento_ecc",
+        "settore": "Somministrazioni_varie",
+        "azione": "Ampliamento"
+    },
+    {
+        "id": "mod_somministrazione_scuole_ospedali_apertura_ecc",
+        "settore": "Somministrazioni_varie",
+        "azione": "Apertura"
+    },
+    {
+        "id": "mod_somministrazione_temporanea",
+        "settore": "Somministrazioni_varie",
+        "azione": "Apertura"
+    },
+    {
+        "id": "mod_somministrazione_zone_non_tutelate_ampliamento",
+        "settore": "Somministrazioni_varie",
+        "azione": "Ampliamento"
+    },
+    {
+        "id": "mod_somministrazione_zone_non_tutelate_apertura",
+        "settore": "Somministrazioni_varie",
+        "azione": "Apertura"
+    },
+    {
+        "id": "mod_somministrazione_zone_non_tutelate_trasferimento",
+        "settore": "Somministrazioni_varie",
+        "azione": "Trasferimento sede"
+    },
+    {
+        "id": "mod_somministrazione_zone_tutelate_ampliamento",
+        "settore": "Somministrazioni_varie",
+        "azione": "Ampliamento"
+    },
+    {
+        "id": "mod_somministrazione_zone_tutelate_apertura",
+        "settore": "Somministrazioni_varie",
+        "azione": "Apertura"
+    },
+    {
+        "id": "mod_somministrazione_zone_tutelate_trasferimento",
+        "settore": "Somministrazioni_varie",
+        "azione": "Trasferimento sede"
+    },
+    {
+        "id": "mod_spacci_interni_ampliamento",
+        "settore": "Spacci interni",
+        "azione": "Ampliamento"
+    },
+    {
+        "id": "mod_spacci_interni_apertura",
+        "settore": "Spacci interni",
+        "azione": "Apertura"
+    },
+    {
+        "id": "mod_spacci_interni_trasferimento",
+        "settore": "Spacci interni",
+        "azione": "Trasferimento sede"
+    },
+    {
+        "id": "mod_strutture_aria_aperta_apertura",
+        "settore": "Strutture all’aria aperta",
+        "azione": "Apertura"
+    },
+    {
+        "id": "mod_strutture_aria_aperta_variazione",
+        "settore": "Strutture all’aria aperta",
+        "azione": "Variazione"
+    },
+    {
+        "id": "mod_subingresso",
+        "settore": "Generico",
+        "azione": "Subingresso"
+    },
+    {
+        "id": "mod_var_agenzia_viaggio",
+        "settore": "Agenzia di viaggio",
+        "azione": "Variazione"
+    },
+    {
+        "id": "mod_var_strutt_ricettive",
+        "settore": "Strutture ricettive",
+        "azione": "Variazione"
+    },
+    {
+        "id": "mod_vendita_domicilio",
+        "settore": "Installazione apparecchi automatici",
+        "azione": "Altro"
+    },
+    {
+        "id": "mod_vendita_sottocosto",
+        "settore": "Generico",
+        "azione": "Vendita sottocosto"
+    }
+]
